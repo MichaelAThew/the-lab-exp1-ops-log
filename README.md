@@ -1,73 +1,98 @@
-# React + TypeScript + Vite
+# Ops Log — The Lab Experiment 1
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Digital logbook application for tracking dives, equipment maintenance, and field operations. Part of [The Lab](https://thelab.dev) portfolio experiments.
 
-Currently, two official plugins are available:
+![Dashboard](https://img.shields.io/badge/React-18-blue) ![TypeScript](https://img.shields.io/badge/TypeScript-5-blue) ![Tailwind](https://img.shields.io/badge/Tailwind-4-06B6D4)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Features
 
-## React Compiler
+### Dashboard
+- Summary statistics (total entries, dive count, bottom time, deepest dive)
+- Recent entries feed
+- Entry distribution chart by type
+- Equipment alerts for items due or overdue for service
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Log Entry System
+- **Dive Logs**: Depth profile visualization, max/avg depth, water temp, visibility, buddy, gas mix
+- **Maintenance**: Equipment service records, linked to equipment inventory
+- **Operations**: Hull inspections, commercial work, field ops
+- **Incident Reports**: Severity levels, resolution tracking
 
-## Expanding the ESLint configuration
+### Equipment Tracker
+- Full inventory management
+- Service due date tracking with visual alerts
+- Maintenance history per item
+- Equipment types: regulators, BCDs, tanks, computers, lights, etc.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### Data Persistence
+- localStorage-based (no backend required)
+- Demo data pre-loaded on first visit
+- Search and filter across all entries
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Tech Stack
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+| Layer | Technology |
+|-------|-----------|
+| Framework | React 18 + Vite |
+| Language | TypeScript |
+| Styling | Tailwind CSS 4 |
+| State | React Context + useReducer |
+| Charts | Recharts |
+| Routing | React Router |
+| Icons | Lucide React |
+| Dates | date-fns |
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Design System
+
+Dark theme matching The Lab portfolio:
+- Background: `#0A0A0F` (near-black)
+- Accent: `#FBBF24` (amber)
+- Glassmorphism panels with backdrop blur
+- Fonts: Inter (body) + JetBrains Mono (data)
+
+## Getting Started
+
+```bash
+# Install dependencies
+npm install
+
+# Start development server
+npm run dev
+
+# Build for production
+npm run build
+
+# Preview production build
+npm run preview
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Project Structure
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
 ```
+src/
+├── components/
+│   ├── dashboard/    # StatCard, RecentEntries, Charts
+│   ├── layout/       # Header, Layout
+│   ├── log/          # LogEntryCard, DepthProfile
+│   └── ui/           # GlassPanel, Button, Badge, Input
+├── data/
+│   ├── demo-data.ts  # Pre-populated sample data
+│   └── storage.ts    # localStorage persistence
+├── hooks/
+│   └── useOpsLog.tsx # Context provider + state management
+├── pages/            # Route components
+└── types/            # TypeScript interfaces
+```
+
+## Connection to Background
+
+This experiment translates Michael's physical-world logbook experience into software:
+
+- **Navy dive logs** → Structured record keeping
+- **Yacht maintenance logs** → Equipment tracking patterns
+- **Oil field daily ops reports** → Incident documentation
+- **Paper logbooks across careers** → Digitization of analog workflows
+
+## License
+
+MIT
